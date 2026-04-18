@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee List — WorkForce</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--nav:rgb(213,211,233);--strip:rgb(189,188,237);--blue:rgb(74,71,217);--blue-dark:#3115be;--blue-btn:rgb(83,83,219);--blue-light:rgba(74,71,217,0.08);--blue-border:rgba(74,71,217,0.22);--bg:#f5f4fc;--white:#ffffff;--text:#1a1040;--muted:#5a567a;}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  nav{position:sticky;top:0;z-index:200;background:var(--nav);box-shadow:0 1px 6px rgba(74,71,217,.18);}
+  .nav-top{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;}
+  .logo{font-size:20px;font-weight:700;color:var(--blue-dark);text-decoration:none;letter-spacing:.5px;}
+  .logo span{color:var(--blue);}
+  .back{font-size:12px;font-weight:500;color:var(--blue);text-decoration:none;}
+  .back:hover{color:var(--blue-dark);text-decoration:underline;}
+  .nav-strip{background:var(--strip);padding:0 40px;display:flex;gap:4px;align-items:center;height:36px;flex-wrap:wrap;}
+  .nav-strip a{text-decoration:none;}
+  .nbtn{background:transparent;border:1px solid var(--blue);color:var(--text);font-family:'Inter',sans-serif;font-size:11.5px;font-weight:500;padding:4px 13px;border-radius:3px;cursor:pointer;transition:background .15s,color .15s;}
+  .nbtn:hover{background:var(--blue);color:#fff;}
+  .wrap{padding:44px 40px;max-width:1060px;margin:0 auto;}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;}
+  .top-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+  .page-title{font-size:28px;font-weight:700;color:var(--blue-dark);}
+  .chip{background:var(--white);border:1px solid var(--blue-border);border-radius:6px;padding:8px 18px;text-align:center;}
+  .chip-n{font-size:22px;font-weight:700;color:var(--blue-dark);line-height:1;}
+  .chip-l{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+  .search{width:100%;background:var(--white);border:1px solid var(--blue-border);color:var(--text);padding:11px 16px;font-size:13px;font-family:'Inter',sans-serif;border-radius:5px;outline:none;margin-bottom:24px;transition:border-color .15s,box-shadow .15s;}
+  .search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(74,71,217,.1);}
+  .search::placeholder{color:var(--muted);opacity:.6;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+  .card{background:var(--white);border:1px solid var(--blue-border);border-radius:8px;padding:22px;transition:box-shadow .2s,transform .2s,border-color .2s;}
+  .card:hover{box-shadow:0 5px 18px rgba(74,71,217,.12);transform:translateY(-2px);border-color:var(--blue);}
+  .avatar{width:42px;height:42px;background:var(--blue-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--blue-dark);margin-bottom:12px;}
+  .badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;background:var(--blue-light);color:var(--blue);border:1px solid rgba(74,71,217,.2);padding:2px 9px;border-radius:20px;margin-bottom:8px;}
+  .emp-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;}
+  .emp-role{font-size:12px;color:var(--muted);margin-bottom:14px;}
+  .divider{border:none;border-top:1px solid var(--blue-border);margin-bottom:12px;}
+  .row{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px;}
+  .row-l{color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.6px;font-size:10px;}
+  .row-v{color:var(--text);font-weight:500;}
+  .empty{grid-column:1/-1;text-align:center;padding:72px 20px;color:var(--muted);}
+  .empty h3{font-size:18px;font-weight:600;color:var(--blue-dark);margin-bottom:8px;}
+  .empty a{color:var(--blue);text-decoration:none;font-weight:600;}
+  footer{background:var(--nav);border-top:1px solid var(--blue-border);padding:18px 40px;text-align:center;font-size:12px;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-top">
+    <a href="index.html" class="logo">WORK<span>FORCE</span></a>
+    <a href="index.html" class="back">← Home</a>
+  </div>
+  <div class="nav-strip">
+    <a href="add-employee.html"><button class="nbtn">ADD EMPLOYEE</button></a>
+    <a href="delete-employee.html"><button class="nbtn">DELETE EMPLOYEE</button></a>
+    <a href="upload-resume.html"><button class="nbtn">UPLOAD RESUME</button></a>
+    <a href="leave-management.html"><button class="nbtn">LEAVE MANAGEMENT</button></a>
+    <a href="help.html"><button class="nbtn">HELP</button></a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="eyebrow">Team Roster</div>
+  <div class="top-row">
+    <h1 class="page-title">Employee List</h1>
+    <div class="chip"><div class="chip-n" id="total">0</div><div class="chip-l">Total Employees</div></div>
+  </div>
+  <input class="search" type="text" id="q" placeholder="Search by name, department or employee ID…" oninput="render()">
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>&copy; 2025 WorkForce &mdash; Employee Management System</footer>
+
+<script>
+function render(){
+  const list=JSON.parse(localStorage.getItem('employees')||'[]');
+  const q=document.getElementById('q').value.toLowerCase();
+  const f=list.filter(e=>e.name.toLowerCase().includes(q)||e.dept.toLowerCase().includes(q)||e.empId.toLowerCase().includes(q));
+  document.getElementById('total').textContent=list.length;
+  const g=document.getElementById('grid');
+  if(!list.length){g.innerHTML='<div class="empty"><h3>No employees yet</h3><p>Start by <a href="add-employee.html">adding an employee</a>.</p></div>';return;}
+  if(!f.length){g.innerHTML='<div class="empty"><h3>No results</h3><p>No employees match your search.</p></div>';return;}
+  g.innerHTML=f.map(e=>{
+    const ini=e.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+    return `<div class="card">
+      <div class="avatar">${ini}</div>
+      <div class="badge">${e.dept}</div>
+      <div class="emp-name">${e.name}</div>
+      <div class="emp-role">${e.title}</div>
+      <hr class="divider">
+      <div class="row"><span class="row-l">ID</span><span class="row-v">${e.empId}</span></div>
+      <div class="row"><span class="row-l">Email</span><span class="row-v">${e.email}</span></div>
+      ${e.phone?`<div class="row"><span class="row-l">Phone</span><span class="row-v">${e.phone}</span></div>`:''}
+      ${e.salary?`<div class="row"><span class="row-l">Salary</span><span class="row-v">₹${Number(e.salary).toLocaleString()}</span></div>`:''}
+      ${e.doj?`<div class="row"><span class="row-l">Joined</span><span class="row-v">${e.doj}</span></div>`:''}
+    </div>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>
